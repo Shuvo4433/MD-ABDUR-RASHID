@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Represents an Eid special coupon code and its associated prize.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "4-digit unique coupon code."
+        },
+        "prize": {
+          "type": "string",
+          "description": "The name or description of the prize/discount."
+        },
+        "isUsed": {
+          "type": "boolean",
+          "description": "Whether the coupon has been redeemed."
+        },
+        "usedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the coupon was used."
+        },
+        "winnerName": {
+          "type": "string",
+          "description": "Optional name of the person who used it."
+        },
+        "winnerPhone": {
+          "type": "string",
+          "description": "Optional phone number of the winner."
+        }
+      },
+      "required": ["code", "prize", "isUsed"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Global application settings (e.g., event status).",
+      "type": "object",
+      "properties": {
+        "eventName": { "type": "string" },
+        "isActive": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "/coupons/{couponId}": {
+      "schema": "Coupon",
+      "description": "The collection of all generated coupons."
+    },
+    "/settings/{settingId}": {
+      "schema": "Setting",
+      "description": "Global configuration documents."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-bengali: "Hind Siliguri", sans-serif;
+  --color-eid-white: #fdfcf8;
+  --color-eid-gold: #c5a059;
+  --color-eid-gold-light: #e4d0a3;
+  --color-eid-gold-dark: #8c6d31;
+  --color-eid-green: #14532d;
+  --color-eid-emerald: #059669;
+}
+
+:root {
+  font-family: var(--font-bengali);
+}
+
+body {
+  @apply bg-eid-white text-gray-800 selection:bg-eid-gold/30 overflow-x-hidden;
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.15) 0%, transparent 60%),
+    radial-gradient(circle at center, #ffffff 0%, #fdfcf8 100%);
+}
+
+.islamic-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0 L48 32 L80 40 L48 48 L40 80 L32 48 L0 40 L32 32 Z' fill='%23c5a059' fill-opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.premium-address-badge {
+  @apply px-10 py-3 bg-gray-900 text-white rounded-full font-black text-base sm:text-lg tracking-widest shadow-[0_20px_50px_rgba(0,0,0,0.2)] flex items-center gap-4 border-2 border-eid-gold/50 transition-all hover:scale-105 hover:bg-black;
+}
+
+.glass {
+  @apply bg-white/80 backdrop-blur-3xl border border-white/50 shadow-[0_30px_60px_rgba(0,0,0,0.06)];
+}
+
+.gold-text-gradient {
+  @apply text-transparent bg-clip-text bg-gradient-to-b from-eid-gold-light via-eid-gold to-eid-gold-dark;
+  filter: drop-shadow(0 4px 8px rgba(197, 160, 89, 0.3));
+}
+
+.gold-shadow {
+  box-shadow: 0 25px 60px rgba(197, 160, 89, 0.12);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.2; transform: scale(1) translateZ(0); }
+  50% { opacity: 0.5; transform: scale(1.1) translateZ(0); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 5s infinite ease-in-out;
+}
+
+.premium-card {
+  @apply relative overflow-hidden rounded-[50px] border border-white shadow-[0_40px_100px_rgba(0,0,0,0.08)];
+  background: linear-gradient(135deg, #ffffff 0%, #f9f7f0 100%);
+}
+
+.gift-box-animation {
+  perspective: 1000px;
+}
+
+.floating-lantern {
+  @apply fixed pointer-events-none opacity-20 filter drop-shadow-[0_0_15px_rgba(197,160,89,0.5)];
+  animation: float-lantern 8s infinite ease-in-out;
+}
+
+@keyframes float-lantern {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-40px) rotate(5deg); }
+}
